@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Sáng Tạo: Khám Phá Tiểu Não</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f0f4f8;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 320px;
+            margin: auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flowchart-node {
+            border: 2px solid #0ea5e9;
+            background: linear-gradient(145deg, #ffffff, #e6f7ff);
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            box-shadow: 0 4px 15px -3px rgba(14, 165, 233, 0.2), 0 2px 8px -2px rgba(14, 165, 233, 0.1);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .flowchart-node:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.3), 0 8px 10px -6px rgba(14, 165, 233, 0.2);
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            color: #0ea5e9;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-bottom: 4px solid #0ea5e9;
+        }
+        .stat-card:hover {
+             transform: translateY(-8px);
+             box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #0369a1;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1.125rem;
+            color: #475569;
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0369a1;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .section-subtitle {
+            font-size: 1.25rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            color: #475569;
+            line-height: 1.6;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 15px -3px rgba(0,0,0,0.07), 0 2px 8px -2px rgba(0,0,0,0.04);
+            height: 100%;
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+        }
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #0ea5e9;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .list-item::before {
+            content: '🧠';
+            display: inline-block;
+            width: 1.5em;
+            margin-left: -1.5em;
+            font-size: 0.9em;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .header-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f4f8 100%);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="header-gradient py-8 md:py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#0369a1]">Infographic: Khám Phá Tiểu Não</h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-600">Một hành trình trực quan vào "bộ não nhỏ" điều khiển sự thăng bằng và phối hợp vận động</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="introduction" class="mb-20 fade-in-section">
+            <h2 class="section-title">Tiểu Não: Hơn Cả Một "Bộ Não Nhỏ"</h2>
+            <p class="section-subtitle">
+                Nằm gọn trong hố sọ sau, tiểu não chỉ chiếm 10% thể tích não bộ nhưng chứa hơn một nửa tổng số tế bào thần kinh. Nó là trung tâm chỉ huy thầm lặng, đảm bảo mọi cử động của chúng ta từ đi bộ, viết chữ đến chơi thể thao đều diễn ra một cách mượt mà, chính xác và đúng thời điểm.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="stat-card">
+                    <div class="stat-number">>50%</div>
+                    <div class="stat-label">Tổng số nơron của não bộ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Phân khu chức năng chính</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10%</div>
+                    <div class="stat-label">Thể tích toàn bộ não</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="functional-trinity" class="mb-20 fade-in-section">
+            <h2 class="section-title">Bộ Ba Chức Năng Của Tiểu Não</h2>
+            <p class="section-subtitle">
+                Tiểu não được chia thành ba phân khu chức năng riêng biệt, mỗi khu vực đảm nhận một vai trò chuyên biệt trong việc kiểm soát vận động, từ việc giữ thăng bằng cơ bản đến lập kế hoạch cho các kỹ năng phức tạp.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="card flex flex-col">
+                    <div class="card-title">🤸‍♂️ Tiền Đình - Tiểu Não</div>
+                    <div class="text-center mb-4 text-slate-600">
+                        <span class="font-semibold text-sky-600">Cấu trúc:</span> Thùy Nhung Cục<br>
+                        <span class="font-semibold text-sky-600">Nhân sâu:</span> Nhân Nóc
+                    </div>
+                    <p class="mb-4 flex-grow">Là phần cổ xưa nhất, có vai trò như một con quay hồi chuyển của cơ thể, giúp duy trì thăng bằng và phối hợp cử động của mắt với đầu.</p>
+                    <div class="mt-auto">
+                        <h4 class="font-semibold text-lg mb-4 text-center text-[#0369a1]">Dòng thông tin:</h4>
+                        <div class="text-center space-y-2">
+                            <div class="flowchart-node">Hệ thống Tiền Đình (Tai trong)</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Thùy Nhung Cục</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Các nhân Tiền Đình & Vận Nhãn</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card flex flex-col">
+                    <div class="card-title">🏃‍♂️ Tủy - Tiểu Não</div>
+                    <div class="text-center mb-4 text-slate-600">
+                        <span class="font-semibold text-sky-600">Cấu trúc:</span> Nhộng & Vùng Cạnh Nhộng<br>
+                        <span class="font-semibold text-sky-600">Nhân sâu:</span> Nhân Xen
+                    </div>
+                    <p class="mb-4 flex-grow">Hoạt động như một bộ điều khiển thời gian thực, liên tục so sánh lệnh vận động từ vỏ não với thông tin phản hồi từ cơ và khớp để sửa lỗi và đảm bảo vận động diễn ra trơn tru.</p>
+                    <div class="mt-auto">
+                        <h4 class="font-semibold text-lg mb-4 text-center text-[#0369a1]">Dòng thông tin:</h4>
+                         <div class="text-center space-y-2">
+                            <div class="flowchart-node">Tủy sống & Vỏ não</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Nhộng & Vùng Cạnh Nhộng</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Nhân Đỏ & Vỏ não Vận động</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card flex flex-col">
+                    <div class="card-title">🧠 Cầu - Tiểu Não</div>
+                    <div class="text-center mb-4 text-slate-600">
+                        <span class="font-semibold text-sky-600">Cấu trúc:</span> Phần bên Bán cầu<br>
+                        <span class="font-semibold text-sky-600">Nhân sâu:</span> Nhân Răng
+                    </div>
+                    <p class="mb-4 flex-grow">Là phần phát triển nhất ở người, đóng vai trò như một "nhà hoạch định chiến lược", tham gia vào việc lập kế hoạch, lập trình và khởi động các cử động phức tạp, đòi hỏi kỹ năng.</p>
+                     <div class="mt-auto">
+                        <h4 class="font-semibold text-lg mb-4 text-center text-[#0369a1]">Dòng thông tin:</h4>
+                         <div class="text-center space-y-2">
+                            <div class="flowchart-node">Vỏ não Liên hợp</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Bán cầu Tiểu não</div>
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-node">Đồi thị → Vỏ não Vận động</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="circuitry" class="mb-20 fade-in-section">
+            <h2 class="section-title">Mạng Lưới Thần Kinh Phức Tạp</h2>
+            <p class="section-subtitle">
+                Vỏ tiểu não có một cấu trúc vi thể cực kỳ trật tự, cho phép nó xử lý một lượng thông tin khổng lồ. Hai loại sợi đến chính là sợi rêu và sợi leo, mang các loại tín hiệu khác nhau đến cho tế bào Purkinje - đơn vị đầu ra duy nhất của vỏ.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="card">
+                    <h3 class="card-title">Tỷ Lệ Sợi Đến Tiểu Não</h3>
+                    <p class="text-center text-slate-600 mb-4">Sợi rêu mang thông tin "ngữ cảnh" từ nhiều nguồn khác nhau, trong khi sợi leo mang "tín hiệu lỗi" đặc biệt từ nhân trám dưới.</p>
+                    <div class="chart-container">
+                        <canvas id="inputFibersChart"></canvas>
+                    </div>
+                </div>
+                <div class="card">
+                     <h3 class="card-title">Cấu Trúc Vi Mạch</h3>
+                     <p class="text-slate-600 mb-4">Sơ đồ đơn giản hóa cho thấy cách các sợi đến tương tác với các tế bào trong vỏ tiểu não để tạo ra tín hiệu đầu ra được điều chỉnh.</p>
+                     <div class="space-y-4 p-4 border-2 border-dashed border-sky-200 rounded-lg bg-sky-50/50">
+                        <div class="flex items-center justify-around">
+                            <div class="flowchart-node bg-green-100 border-green-500">Sợi Rêu</div>
+                            <div class="flowchart-node bg-red-100 border-red-500">Sợi Leo</div>
+                        </div>
+                        <div class="flex items-center justify-around">
+                            <div class="flowchart-arrow">↓</div>
+                            <div class="flowchart-arrow">↘</div>
+                        </div>
+                        <div class="flowchart-node bg-yellow-100 border-yellow-500 w-2/3 mx-auto">Tế bào Hạt → Sợi Song song</div>
+                        <div class="flowchart-arrow text-center">↓</div>
+                        <div class="flowchart-node bg-blue-100 border-blue-500 w-full mx-auto font-bold">Tế bào Purkinje (Đầu ra Ức chế)</div>
+                        <div class="flowchart-arrow text-center">↓</div>
+                        <div class="flowchart-node bg-gray-200 border-gray-500">Các nhân Tiểu não sâu</div>
+                     </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="clinical" class="mb-20 fade-in-section">
+            <h2 class="section-title">Liên Hệ Lâm Sàng: Khi Tiểu Não Tổn Thương</h2>
+            <p class="section-subtitle">
+                Tổn thương các vùng khác nhau của tiểu não sẽ gây ra các hội chứng lâm sàng riêng biệt. Một nguyên tắc quan trọng là tiểu não kiểm soát các vận động ở CÙNG BÊN cơ thể.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card border-l-4 border-[#38bdf8]">
+                    <h3 class="card-title">Hội Chứng Tổn Thương Đường Giữa</h3>
+                    <p class="font-semibold mb-2 text-slate-700">Vị trí: Nhộng & Thùy nhung cục</p>
+                    <p class="text-slate-600 mb-4">Thường gặp ở trẻ em do u nguyên bào tủy hoặc ở người lớn do thoái hóa vì nghiện rượu.</p>
+                    <h4 class="font-semibold text-lg mb-2 text-[#0369a1]">Triệu chứng chính:</h4>
+                    <ul class="space-y-2 pl-6 text-slate-700">
+                        <li class="list-item">Mất điều hòa thân mình: Đi lảo đảo, chân đế rộng.</li>
+                        <li class="list-item">Mất thăng bằng nghiêm trọng, khó đứng vững.</li>
+                        <li class="list-item">Giật nhãn cầu: Mắt chuyển động dao động, không tự chủ.</li>
+                        <li class="list-item">Vận động các chi có thể tương đối bình thường.</li>
+                    </ul>
+                </div>
+                <div class="card border-l-4 border-[#0ea5e9]">
+                    <h3 class="card-title">Hội Chứng Tổn Thương Bán Cầu</h3>
+                    <p class="font-semibold mb-2 text-slate-700">Vị trí: Bán cầu tiểu não (Tân tiểu não)</p>
+                    <p class="text-slate-600 mb-4">Thường do đột quỵ, khối u hoặc bệnh xơ cứng rải rác.</p>
+                    <h4 class="font-semibold text-lg mb-2 text-[#0369a1]">Triệu chứng chính (cùng bên tổn thương):</h4>
+                    <ul class="space-y-2 pl-6 text-slate-700">
+                        <li class="list-item">Run chủ ý: Run tăng lên khi cố gắng thực hiện động tác chính xác.</li>
+                        <li class="list-item">Rối tầm: Đi quá đích hoặc không tới đích (vd: ngón tay chỉ mũi).</li>
+                        <li class="list-item">Rối động kế: Không thể thực hiện các động tác đối nghịch nhanh.</li>
+                        <li class="list-item">Nói khó, giọng nói ngắt quãng, không đều.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="double-cross" class="fade-in-section">
+            <h2 class="section-title">Giải Mã Nguyên Tắc "Kiểm Soát Cùng Bên"</h2>
+            <p class="section-subtitle">
+                Tại sao tổn thương bán cầu tiểu não phải lại gây triệu chứng ở bên phải? Câu trả lời nằm ở cơ chế "bắt chéo kép" của các đường dẫn truyền thần kinh chính, đảm bảo mỗi bán cầu tiểu não điều khiển cùng một bên cơ thể.
+            </p>
+            <div class="bg-white p-6 rounded-lg shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-center space-y-4 md:space-y-0 md:space-x-2 lg:space-x-4 text-sm md:text-base">
+                    <div class="flowchart-node">Vỏ não TRÁI<br>(Lên kế hoạch)</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                    <div class="flowchart-node">Nhân cầu TRÁI</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                    <div class="text-center text-red-500 font-bold p-2">Bắt chéo 1</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                    <div class="flowchart-node">Bán cầu tiểu não PHẢI<br>(Xử lý)</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                     <div class="text-center text-red-500 font-bold p-2">Bắt chéo 2</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                    <div class="flowchart-node">Đồi thị TRÁI</div>
+                    <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                    <div class="flowchart-node">Vỏ não TRÁI<br>(Thực thi)</div>
+                     <div class="flowchart-arrow hidden md:block">→</div><div class="flowchart-arrow md:hidden text-center">↓</div>
+                     <div class="flowchart-node">Cơ thể PHẢI</div>
+                </div>
+                 <p class="text-center mt-6 text-slate-600 italic">Kết quả: Vỏ não trái điều khiển bên phải cơ thể, và bán cầu tiểu não phải cũng tham gia điều khiển bên phải cơ thể.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-white mt-20 py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-semibold text-lg">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+            <p class="text-sm text-slate-400 mt-2">&copy; 2025 Infographic Giải phẫu Y khoa. Được tạo ra để phục vụ mục đích học tập.</p>
+        </div>
+    </footer>
+
+    <script>
+        const wrapLabel = (label, maxWidth) => {
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 < maxWidth) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const ctxFibers = document.getElementById('inputFibersChart').getContext('2d');
+        new Chart(ctxFibers, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sợi Rêu (Thông tin đa dạng)', 'Sợi Leo (Tín hiệu lỗi)'],
+                datasets: [{
+                    label: 'Tỷ lệ sợi đến',
+                    data: [20, 1],
+                    backgroundColor: [
+                        '#0ea5e9',
+                        '#7dd3fc'
+                    ],
+                    borderColor: '#f0f4f8',
+                    borderWidth: 4,
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            color: '#334155',
+                            font: {
+                                size: 14,
+                                weight: '500'
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        },
+                        backgroundColor: '#334155',
+                        titleFont: { size: 16 },
+                        bodyFont: { size: 14 },
+                        padding: 12,
+                        cornerRadius: 8,
+                        boxPadding: 4
+                    }
+                }
+            }
+        });
+
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
